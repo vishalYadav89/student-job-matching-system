@@ -1,0 +1,47 @@
+.match-box {
+  background: #198754;
+  color: white;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.match-box:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+}
+
+.match-box h5 {
+  font-weight: bold;
+}
+
+.reason-item {
+  display: flex;
+  align-items: center;
+  margin: 12px 0;
+  font-size: 15px;
+}
+
+.match-box h4 {
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+.job-card {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.job-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.1);
+}
+
+.job-score {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.job-badge {
+  font-size: 0.8rem;
+}

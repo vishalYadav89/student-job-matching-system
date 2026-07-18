@@ -1,0 +1,245 @@
+<div class="container mt-5">
+
+  <!-- Filter Section -->
+  <div class="card shadow-sm mb-4">
+
+    <div class="card-body">
+
+      <h4 class="mb-3">Filter Jobs</h4>
+
+      <div class="row g-3">
+
+        <!-- Role Filter -->
+        <div class="col-md-3">
+
+          <label class="form-label">Role</label>
+
+          <select
+            class="form-select"
+            [(ngModel)]="selectedRole"
+          >
+            <option value="">All Roles</option>
+            <option value="Frontend">Frontend Developer</option>
+            <option value="Backend">Backend Developer</option>
+            <option value="Full Stack">Full Stack Developer</option>
+          </select>
+
+        </div>
+
+        <!-- Location Filter -->
+        <div class="col-md-3">
+
+          <label class="form-label">Location</label>
+
+          <select
+            class="form-select"
+            [(ngModel)]="selectedLocation"
+          >
+            <option value="">All Locations</option>
+            <option value="Pune">Pune</option>
+            <option value="Bangalore">Bangalore</option>
+            <option value="Remote">Remote</option>
+          </select>
+
+        </div>
+
+        <!-- Work Mode Filter -->
+        <div class="col-md-3">
+
+          <label class="form-label">Work Mode</label>
+
+          <select
+            class="form-select"
+            [(ngModel)]="selectedMode"
+          >
+            <option value="">All Modes</option>
+            <option value="Remote">Remote</option>
+            <option value="Hybrid">Hybrid</option>
+            <option value="Onsite">Onsite</option>
+          </select>
+
+        </div>
+
+        <div class="col-md-3">
+
+          <label class="form-label">Sponsorship</label>
+
+          <select
+            class="form-select"
+            [(ngModel)]="selectedSponsorship"
+          >
+            <option value="">All</option>
+            <option value="Yes">Needs Sponsorship</option>
+            <option value="No">No Sponsorship</option>
+          </select>
+
+        </div>
+
+        <!-- Sort Filter -->
+        <div class="col-md-3">
+
+          <label class="form-label">Sort By</label>
+
+          <select
+            class="form-select"
+            [(ngModel)]="selectedSort"
+            (change)="sortJobs()"
+          >
+            <option value="">Default Order</option>
+
+            <option value="high-to-low">
+              Highest Match First
+            </option>
+
+            <option value="low-to-high">
+              Lowest Match First
+            </option>
+          </select>
+
+        </div>
+
+      </div>
+
+      <!-- Filter Buttons -->
+      <div class="mt-3">
+
+        <button
+          type="button"
+          class="btn btn-primary me-2"
+          (click)="applyFilters()"
+        >
+          Apply Filters
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-outline-secondary"
+          (click)="resetFilters()"
+        >
+          Reset
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Jobs Heading -->
+  <h2 class="mb-4">Available Jobs</h2>
+
+  <!-- No Jobs Found -->
+  <div *ngIf="filteredJobs.length === 0" class="alert alert-warning text-center">
+    No jobs found for the selected filters.
+  </div>
+
+  <!-- Jobs List -->
+  <div class="row">
+
+    <div class="col-md-4 mb-4" *ngFor="let job of filteredJobs">
+
+      <div class="card shadow h-100 job-card">
+
+        <h4>{{ job.title }}</h4>
+
+        <h6 class="text-primary">
+          {{ job.company }}
+        </h6>
+
+        <div class="my-3">
+
+          <div
+            class="match-box bg-success-subtle border border-success rounded p-3"
+          >
+
+            <h5 class="text-center fw-bold mb-3">
+              Why this matched?
+            </h5>
+
+            <hr>
+
+            <ul class="list-unstyled mb-3">
+
+              <li class="reason-item mb-2" *ngFor="let reason of getMatchResult(job).reasons">
+                ✅ {{ reason }}
+              </li>
+
+            </ul>
+
+            <hr>
+
+            <h5 class="text-center mt-3 mb-3" [attr.title]="getMatchTooltip(job)">
+              {{ getMatchResult(job).score }}% Match
+            </h5>
+
+            <div
+              class="progress"
+              style="height: 10px;"
+              [attr.title]="getMatchTooltip(job)"
+            >
+
+              <div
+                class="progress-bar bg-success"
+                role="progressbar"
+                [style.width.%]="getMatchResult(job).score"
+                [attr.aria-valuenow]="getMatchResult(job).score"
+                aria-valuemin="0"
+                aria-valuemax="100"
+              >
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <p class="mb-3">
+
+          📍 {{ job.location }}
+
+          <br>
+
+          💼 {{ job.mode }}
+
+          <br>
+
+          ⭐ Minimum CGPA: {{ job.cgpa }}
+
+          <br>
+
+          🌍 Sponsorship:
+          {{ job.sponsorship ? 'Yes' : 'No' }}
+
+        </p>
+
+        <h6>Required Skills</h6>
+
+        <div>
+
+          <span class="badge bg-primary me-1 mb-1" *ngFor="let skill of job.skills">
+            {{ skill }}
+          </span>
+
+        </div>
+
+        <div class="card-footer bg-white">
+
+          <button
+            type="button"
+            class="btn btn-success w-100"
+            (click)="applyToJob(job)"
+            [disabled]="hasApplied(job.id)"
+          >
+            {{ hasApplied(job.id) ? 'Applied' : 'Apply' }}
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

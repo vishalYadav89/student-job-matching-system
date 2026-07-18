@@ -1,0 +1,11 @@
+.login-page {
+  max-width: 420px;
+}
+
+.login-card {
+  min-width: 320px;
+}
+
+.login-card .card-body {
+  padding: 2rem;
+}

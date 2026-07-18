@@ -1,0 +1,30 @@
+<div class="container mt-5">
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+      <h3>Application Tracker</h3>
+      <p class="mb-0">Track the jobs you have applied to from the platform.</p>
+    </div>
+    <div class="card-body">
+      @if (applications.length === 0) {
+        <div class="alert alert-info">
+          You have not applied to any jobs yet.
+        </div>
+      }
+
+      <div class="list-group">
+        @for (application of applications; track application.jobId) {
+          <div class="list-group-item mb-3">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <h5 class="mb-1">{{ application.jobTitle }}</h5>
+                <p class="mb-1">{{ application.company }}</p>
+                <small>Applied on: {{ application.appliedDate }}</small>
+              </div>
+              <span class="badge bg-success fs-6">{{ application.status }}</span>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>

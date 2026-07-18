@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "title": "Frontend Developer",
+    "company": "TCS",
+    "location": "Pune",
+    "mode": "Hybrid",
+    "cgpa": 7.5,
+    "sponsorship": false,
+    "skills": ["Angular", "HTML", "CSS"]
+  },
+  {
+    "id": 2,
+    "title": "Backend Developer",
+    "company": "Infosys",
+    "location": "Bangalore",
+    "mode": "Onsite",
+    "cgpa": 8,
+    "sponsorship": true,
+    "skills": ["Java", "Spring Boot", "MySQL"]
+  },
+  {
+    "id": 3,
+    "title": "Full Stack Developer",
+    "company": "Google",
+    "location": "Remote",
+    "mode": "Remote",
+    "cgpa": 8.5,
+    "sponsorship": true,
+    "skills": ["Angular", "Java", "Spring Boot"]
+  }
+]

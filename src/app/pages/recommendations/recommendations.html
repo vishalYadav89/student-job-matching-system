@@ -1,0 +1,39 @@
+<div class="container mt-5">
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+      <h3>Recommended Jobs</h3>
+      <p class="mb-0">Sorted by best match to your profile.</p>
+    </div>
+    <div class="card-body">
+      @if (recommendedJobs.length === 0) {
+        <div class="alert alert-warning">
+          No recommendations available. Please complete your profile.
+        </div>
+      }
+
+      <div class="row">
+        @for (item of recommendedJobs; track item.job.id) {
+          <div class="col-md-6 mb-4">
+            <div class="card h-100">
+              <div class="card-body">
+                <h5>{{ item.job.title }}</h5>
+                <p class="text-muted mb-2">{{ item.job.company }}</p>
+                <p class="mb-2">
+                  📍 {{ item.job.location }} • {{ item.job.mode }}
+                </p>
+                <p class="mb-2">
+                  ⭐ Match Score: {{ item.result.score }}%
+                </p>
+                <ul class="mb-0">
+                  @for (reason of item.result.reasons; track reason) {
+                    <li>✅ {{ reason }}</li>
+                  }
+                </ul>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>

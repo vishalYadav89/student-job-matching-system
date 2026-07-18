@@ -1,0 +1,30 @@
+# Fullstack single-container build
+FROM node:20-alpine AS build
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm install
+
+COPY backend/package*.json ./backend/
+RUN cd backend && npm install
+
+COPY . .
+RUN npm run build
+RUN cd backend && npm run build
+
+FROM node:20-alpine AS runtime
+WORKDIR /app
+
+COPY --from=build /app/backend/package*.json ./backend/
+COPY --from=build /app/backend/dist ./backend/dist
+COPY --from=build /app/dist/frontend ./dist/frontend
+COPY --from=build /app/backend/src ./backend/src
+COPY --from=build /app/backend/tsconfig.json ./backend/tsconfig.json
+COPY --from=build /app/backend/models.ts ./backend/models.ts
+COPY --from=build /app/backend/data ./backend/data
+
+WORKDIR /app/backend
+RUN npm install --production
+
+EXPOSE 4000
+CMD ["npm", "start"]

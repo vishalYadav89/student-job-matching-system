@@ -1,0 +1,7 @@
+.recommendation-card {
+  border: 1px solid #dee2e6;
+}
+
+.recommendation-card .card-body {
+  padding: 1rem;
+}
